@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/images/logo/logo.png" alt="Home HQ, smart family dashboard" width="420">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo/logo-dark.png">
+    <img src="docs/images/logo/logo.png" alt="Home HQ, smart family dashboard" width="420">
+  </picture>
 </p>
 
 # Home HQ
