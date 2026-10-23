@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/logo/logo.png" alt="Home HQ, smart family dashboard" width="420">
+</p>
+
 # Home HQ
 
 ### A calm, glanceable family dashboard for Android photo frames
