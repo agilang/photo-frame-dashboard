@@ -203,8 +203,9 @@ commit them.
    update the matching Google Task. Use the Google Tasks view to complete standalone tasks.
    If the calendar stops syncing with `invalid_grant`, the refresh token expired or was revoked. Google
    expires them after 7 days while the OAuth consent screen is in **Testing**, so set its publishing
-   status to **In production**, then create a new token and update `GOOGLE_REFRESH_TOKEN` (in
-   `dashboard/.dev.vars`, and with `npx wrangler secret put GOOGLE_REFRESH_TOKEN` if deployed).
+   status to **In production**, then run `node scripts/google-auth.mjs` (add `http://127.0.0.1:8976/callback` as an authorised
+   redirect URI first). It saves a new `GOOGLE_REFRESH_TOKEN` to `dashboard/.dev.vars`; if deployed, also run
+   `npx wrangler secret put GOOGLE_REFRESH_TOKEN`.
 - **AI chat:** the Assistant view uses Cloudflare Workers AI through the Worker's `AI` binding; no
    provider API key is required. The default is `@cf/meta/llama-3.1-8b-instruct-fp8-fast`; override it
    with `WORKERS_AI_MODEL`. Cloudflare's current Workers Free allowance is 10,000 Neurons per day
