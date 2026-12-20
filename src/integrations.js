@@ -6,10 +6,14 @@ function failure(message, status = 503) {
   return json({ error: message }, status);
 }
 
+let cachedGoogleToken = null;
+
 async function googleAccessToken(env) {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.GOOGLE_REFRESH_TOKEN) {
     throw new Error("Google Calendar and Tasks are not configured");
   }
+  // Reuse the access token (valid ~1h) instead of minting one per request.
+  if (cachedGoogleToken && cachedGoogleToken.expires > Date.now() + 60000) return cachedGoogleToken.value;
   const response = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -20,8 +24,17 @@ async function googleAccessToken(env) {
       grant_type: "refresh_token",
     }),
   });
-  if (!response.ok) throw new Error("Google authorization failed");
-  return (await response.json()).access_token;
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    cachedGoogleToken = null;
+    if (body.error === "invalid_grant") {
+      throw new Error("Google sign-in expired (invalid_grant). Publish the OAuth app to Production and re-run scripts/google-auth.mjs.");
+    }
+    throw new Error(`Google authorization failed${body.error ? ` (${body.error})` : ""}`);
+  }
+  const data = await response.json();
+  cachedGoogleToken = { value: data.access_token, expires: Date.now() + (data.expires_in || 3600) * 1000 };
+  return data.access_token;
 }
 
 async function googleApi(env, path, options = {}) {
@@ -35,7 +48,8 @@ async function googleApi(env, path, options = {}) {
   const response = await fetch(`https://www.googleapis.com${path}`, {
     ...request,
   });
-  if (!response.ok) throw new Error("Google API request failed");
+  if (response.status === 401) cachedGoogleToken = null;
+  if (!response.ok) throw new Error(`Google API request failed (${response.status})`);
   return response.json();
 }
 

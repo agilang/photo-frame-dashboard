@@ -69,3 +69,17 @@
 .ch-week-row .is-today i { box-shadow: inset 0 0 0 3px var(--ink); }
 .ch-week-row .is-today { color: var(--ink); }
 .ch-week-row .is-future i { opacity: .4; }
+
+/* Chore stats */
+.st-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.st-card { display: flex; flex-direction: column; gap: 14px; padding: 14px; background: var(--card); border-radius: var(--r); border-top: 6px solid var(--c); min-height: 0; }
+.st-head { display: flex; align-items: center; gap: 10px; font-size: 20px; text-transform: uppercase; }
+.st-nums { display: flex; gap: 16px; flex-wrap: wrap; }
+.st-nums div { display: flex; flex-direction: column; line-height: 1.1; }
+.st-nums .num { font-size: 34px; font-weight: 800; color: var(--c); }
+.st-nums small { font-size: 12px; color: var(--mute); font-weight: 700; }
+.st-bars { flex: 1; min-height: 80px; display: flex; align-items: stretch; gap: 2px; }
+.st-col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.st-col i { width: 100%; max-width: 22px; border-radius: 4px 4px 0 0; background: var(--line); }
+.st-col i.is-on { background: var(--c); }
+.st-col em { height: 16px; font-style: normal; font-size: 11px; font-weight: 800; color: var(--mute); }

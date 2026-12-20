@@ -11,7 +11,8 @@ export default {
     const hasQueryKey = !!secretKey && queryKey === secretKey;
     const isApi = url.pathname.startsWith("/api/");
     const isPrivatePhoto = url.pathname.startsWith("/photos/");
-    const isStaticAsset = !isApi && !isPrivatePhoto && (url.pathname.startsWith("/assets/") || url.pathname.includes("."));
+    // /privacy must stay public: Google's OAuth consent screen links to it.
+    const isStaticAsset = !isApi && !isPrivatePhoto && (url.pathname.startsWith("/assets/") || url.pathname.includes(".") || url.pathname === "/privacy");
 
     if (!secretKey && !isStaticAsset) {
       return new Response("Dashboard access is not configured", { status: 503 });
